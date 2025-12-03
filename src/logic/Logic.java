@@ -27,7 +27,29 @@ public class Logic {
     
     public String concatNumero(String cadena,char c){
         // si la cadena == "0" y parametro c no es un punto setea cadena en 0
-        if(cadena.equals("0") && c != '.'){ cadena = "";    }
+        if(cadena.equals("0") && c != '.'){
+            cadena = Character.toString(c);
+            return cadena;
+        }
+        
+        // si el btn es un punto comprueba que no exista ninguno otro punto 
+        if(c == 'p'){
+            boolean existePunto = false;
+            for(char it : cadena.toCharArray()){
+                // al encontrar una operacion significa que se leera otro numero y por tanto reseteamos al boolean para permitir otro punto
+                if(it=='+' || it=='-' || it=='*' || it=='/'){
+                    existePunto = false;
+                }
+                if(it == '.'){
+                    existePunto = true;
+                }
+            }
+            if(existePunto){
+                return cadena;
+            }else{
+                return cadena += '.';
+            }
+        }
         
         cadena += Character.toString(c);
         return cadena;

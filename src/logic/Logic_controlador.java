@@ -53,6 +53,11 @@ public class Logic_controlador {
                 str = lgc.resolverCadena(str);
                 ui_c.setText(str);
                 break;
+            
+            case 'p': // Punto
+                str = lgc.concatNumero(str, btn);
+                ui_c.setText(str);
+                break;
                 
             // Numeros---------------------------
             case '1':                
