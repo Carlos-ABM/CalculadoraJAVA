@@ -25,6 +25,56 @@ public class Logic {
         System.exit(0);
     }
     
+    public String concatNumero(String cadena,char c){
+        // si la cadena == "0" y parametro c no es un punto setea cadena en 0
+        if(cadena.equals("0") && c != '.'){ cadena = "";    }
+        
+        cadena += Character.toString(c);
+        return cadena;
+    }
+    
+    public String borrarAll(){
+        String cadena = "0";
+        return cadena;
+    }
+    
+    public String borrarUlt(String cadena){
+        //si la cadena solo tenia un digito regresa a 0 como valor por default
+        if(cadena.length() == 1){   return cadena = "0";    }
+        
+        cadena = cadena.substring(0, cadena.length()-1);
+        return cadena;
+    }
+    
+    public String concatOperacion(String cadena,char c){
+        // Comprobar que sea posible concatenar una operacion; osea que no exista otra en caso true llamar =
+        boolean existeOpe = false;
+        
+        
+        for(char v : cadena.toCharArray()){
+            if(v == '+' || v == '-' || v == '*' ||v == '/'){
+                existeOpe = true;
+                break;
+            }
+        }
+        
+        if(existeOpe){
+            return cadena = resolverCadena(cadena);
+        }
+        
+        switch(c){
+            case 's' -> cadena += '+';
+            case 'r' -> cadena += '-';
+            case 'm' -> cadena += '*';
+            case 'd' -> cadena += '/';
+        }
+        return cadena;
+    }
+    
+    public String resolverCadena(String cadena){
+        return cadena = "Calculando";
+    }
+    
     public static void main(String[] args){
         //clases principales
         Logic lgc = new Logic();
@@ -42,6 +92,7 @@ public class Logic {
         
         //Iniciando la app
         ui_c.setTitle("Calculadora");
+        ui_c.setText("0");
         lgc.on(ui);
     }
 }

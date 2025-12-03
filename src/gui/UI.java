@@ -13,9 +13,9 @@ public class UI extends javax.swing.JFrame {
     public void setUI_controlador(UI_controlador ui_c){  this.ui_c = ui_c;   }
     
     // Metodos
-    public void setText(String str){
-        display.setText(str);
-    }
+    public void setText(String str){    display.setText(str);   }
+    
+    public String getText(){    return display.getText();           }
     
     //-<IGNORAR APARTIR DE AQUI>-------------------------------------------------------
     // Código auto-generado por java para definir la forma de la interfaz(usando Swing)
@@ -73,8 +73,18 @@ public class UI extends javax.swing.JFrame {
 
         btn_delete.setText("C");
         btn_delete.setPreferredSize(new java.awt.Dimension(50, 100));
+        btn_delete.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_deleteMouseClicked(evt);
+            }
+        });
 
         btn_b.setText("B");
+        btn_b.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_bMouseClicked(evt);
+            }
+        });
 
         btn_of.setText("OF");
         btn_of.addActionListener(new java.awt.event.ActionListener() {
@@ -84,36 +94,116 @@ public class UI extends javax.swing.JFrame {
         });
 
         btn_9.setText("9");
+        btn_9.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_9MouseClicked(evt);
+            }
+        });
 
         btn_8.setText("8");
+        btn_8.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_8MouseClicked(evt);
+            }
+        });
 
         btn_7.setText("7");
+        btn_7.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_7MouseClicked(evt);
+            }
+        });
 
         btn_6.setText("6");
+        btn_6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_6MouseClicked(evt);
+            }
+        });
 
         btn_5.setText("5");
+        btn_5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_5MouseClicked(evt);
+            }
+        });
 
         btn_4.setText("4");
+        btn_4.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_4MouseClicked(evt);
+            }
+        });
 
         btn_3.setText("3");
+        btn_3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_3MouseClicked(evt);
+            }
+        });
 
         btn_2.setText("2");
+        btn_2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_2MouseClicked(evt);
+            }
+        });
 
         btn_1.setText("1");
+        btn_1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_1MouseClicked(evt);
+            }
+        });
 
         btn_0.setText("0");
+        btn_0.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_0MouseClicked(evt);
+            }
+        });
 
         btn_div.setText("/");
+        btn_div.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_divMouseClicked(evt);
+            }
+        });
 
         btn_mul.setText("*");
+        btn_mul.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_mulMouseClicked(evt);
+            }
+        });
 
         btn_res.setText("-");
+        btn_res.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_resMouseClicked(evt);
+            }
+        });
 
         btn_igual.setText("=");
+        btn_igual.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_igualActionPerformed(evt);
+            }
+        });
 
         btn_sum.setText("+");
+        btn_sum.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_sumMouseClicked(evt);
+            }
+        });
 
         btn_punto.setText(".");
+        btn_punto.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_puntoMouseClicked(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -236,8 +326,99 @@ public class UI extends javax.swing.JFrame {
 
     private void btn_ofActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_ofActionPerformed
         // Cerrar el programa: Llama ui_c para que le pase el mensaje a lgc_c y haga lo que deba
-        ui_c.pressedBtnOf();
+        char btn='f';
+        ui_c.pressedBtn(btn);
     }//GEN-LAST:event_btn_ofActionPerformed
+
+    private void btn_1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_1MouseClicked
+        char btn='1';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_1MouseClicked
+
+    private void btn_2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_2MouseClicked
+        char btn='2';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_2MouseClicked
+
+    private void btn_3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_3MouseClicked
+        char btn='3';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_3MouseClicked
+
+    private void btn_4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_4MouseClicked
+        char btn='4';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_4MouseClicked
+
+    private void btn_5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_5MouseClicked
+        char btn='5';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_5MouseClicked
+
+    private void btn_6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_6MouseClicked
+        char btn='6';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_6MouseClicked
+
+    private void btn_7MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_7MouseClicked
+        char btn='7';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_7MouseClicked
+
+    private void btn_8MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_8MouseClicked
+        char btn='8';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_8MouseClicked
+
+    private void btn_9MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_9MouseClicked
+        char btn='9';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_9MouseClicked
+
+    private void btn_0MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_0MouseClicked
+        char btn='0';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_0MouseClicked
+
+    private void btn_deleteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_deleteMouseClicked
+        char btn='c';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_deleteMouseClicked
+
+    private void btn_bMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_bMouseClicked
+        char btn='b';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_bMouseClicked
+
+    private void btn_divMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_divMouseClicked
+        char btn='d';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_divMouseClicked
+
+    private void btn_mulMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_mulMouseClicked
+        char btn='m';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_mulMouseClicked
+
+    private void btn_resMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_resMouseClicked
+        char btn='r';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_resMouseClicked
+
+    private void btn_sumMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_sumMouseClicked
+        char btn='s';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_sumMouseClicked
+
+    private void btn_puntoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_puntoMouseClicked
+        char btn='p';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_puntoMouseClicked
+
+    private void btn_igualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_igualActionPerformed
+        char btn='i';
+        ui_c.pressedBtn(btn);
+    }//GEN-LAST:event_btn_igualActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Panel_Inf;

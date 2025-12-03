@@ -14,13 +14,14 @@ public class UI_controlador {
     
     // Get & Set
     public void setLogic_controlador(Logic_controlador lgc_c){  this.lgc_c = lgc_c; }
+    public void setTitle(String str){   ui.setTitle(str);                      }
+    public void setText(String str){    ui.setText(str);                            }
+    
+    public UI getUI(){              return this.ui;         }
+    public String getTextDisplay(){ return ui.getText();    }
     
     // Metodos
-    public void pressedBtnOf(){
-        lgc_c.pressedBtnOf(ui);
-    }
-    
-    public void setTitle(String str){
-        ui.setTitle(str);
-    }
+    public void pressedBtn(char btn){
+        lgc_c.pressedBtn(btn);
+    } 
 }
