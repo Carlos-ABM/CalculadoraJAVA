@@ -27,8 +27,11 @@ public class Logic {
     
     public String concatNumero(String cadena,char c){
         // si la cadena == "0" y parametro c no es un punto setea cadena en 0
-        if(cadena.equals("0") && c != '.'){
+        if(cadena.equals("0") && cadena.length() == 1 && c != 'p'){
             cadena = Character.toString(c);
+            return cadena;
+        }else if(cadena.equals("0") && c == 'p'){
+            cadena += ".";
             return cadena;
         }
         
@@ -94,9 +97,52 @@ public class Logic {
     }
     
     public String resolverCadena(String cadena){
-        return cadena = "Calculando";
+        System.out.println("------------------------------");
+        System.out.println("(M:resolverCadena)Cadena:"+cadena);
+        String n1 = null,n2 = null;
+        char op = 0;
+        double num1,num2,R = 0;
+        
+        //desglosando la cadena 
+        for(int i=0; i<cadena.length(); i++){
+            op = cadena.charAt(i);
+            System.out.println("");
+            System.out.println("Iterando: ["+i+"]: "+op);
+            if(op=='+' || op=='-' || op=='*' || op=='/'){
+                n1 = cadena.substring( 0,i);
+                System.out.println("n1:"+n1);
+                n2 = cadena.substring(i+1);
+                System.out.println("n2:"+n2);
+                System.out.println("op:"+op);
+                break; //finaliza la cadena ya tengo los datos que necesito     
+            }
+        }
+
+        //Conversion a numeros
+        num1 = Double.valueOf(n1);
+        num2 = Double.valueOf(n2);
+        
+        //Calculando segun el simbolo encontrado
+        R = calcular(num1,num2,op);
+        
+        
+        return Double.toString(R);
     }
     
+    public double calcular(double x,double y,char op){
+        double R = 0;
+        
+        switch (op){
+            case '+' -> R = x+y;
+            case '-' -> R = x+y;
+            case '*' -> R = x+y;
+            case '/' -> R = x+y;
+        }
+        
+        return R;
+    }
+    
+    // Inici las Instancias necesarias y las asigna para iniciar el programa
     public static void main(String[] args){
         //clases principales
         Logic lgc = new Logic();
