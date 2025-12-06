@@ -107,8 +107,6 @@ public class Logic {
     }
     
     public String resolverCadena(String cadena){
-        System.out.println("------------------------------");
-        System.out.println("(M:resolverCadena)Cadena:"+cadena);
         String n1 = null,n2 = null;
         char op = 0;
         double num1,num2,R = 0;
@@ -116,14 +114,9 @@ public class Logic {
         //desglosando la cadena 
         for(int i=0; i<cadena.length(); i++){
             op = cadena.charAt(i);
-            System.out.println("");
-            System.out.println("Iterando: ["+i+"]: "+op);
             if(op=='+' || op=='-' || op=='*' || op=='/'){
                 n1 = cadena.substring( 0,i);
-                System.out.println("n1:"+n1);
                 n2 = cadena.substring(i+1);
-                System.out.println("n2:"+n2);
-                System.out.println("op:"+op);
                 break; //finaliza la cadena ya tengo los datos que necesito     
             }
         }
@@ -150,8 +143,6 @@ public class Logic {
     }
     
     public int conversionSeguraEntero(String numeroS){
-        System.out.println("Convirtiendo el String ["+numeroS+"] a int y double");
-        
         double d = Double.parseDouble(numeroS);
         int i = (int)d;
         
