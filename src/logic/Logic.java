@@ -7,12 +7,14 @@ import gui.UI_controlador;
 public class Logic {
     // Atributos
     private Logic_controlador lgc_c;
+    private static String ultValor = "0";
     
     // Constructores
     public Logic(){}
     
     // Get & Set
     public void setLogic_controlador(Logic_controlador lgc_c){    this.lgc_c = lgc_c; }
+    public String getUltValor(){    return ultValor;    }
     
     // Metodos
     public void on(UI ui){
@@ -26,6 +28,11 @@ public class Logic {
     }
     
     public String concatNumero(String cadena,char c){
+        // si el ultimo Resultado es diferente de 0 es que ya se hizo un calculo
+        if(!(ultValor.equals("0")) && cadena.equals(ultValor)){
+            cadena = "0";
+        }
+        
         // si la cadena == "0" y parametro c no es un punto setea cadena en 0
         if(cadena.equals("0") && cadena.length() == 1 && c != 'p'){
             cadena = Character.toString(c);
@@ -64,6 +71,9 @@ public class Logic {
     }
     
     public String borrarUlt(String cadena){
+        //si la cadena empeiza por E es un error la reinicia a 0
+        if(cadena.charAt(0) =='E'){ cadena = "0";   }
+        
         //si la cadena solo tenia un digito regresa a 0 como valor por default
         if(cadena.length() == 1){   return cadena = "0";    }
         
@@ -122,23 +132,47 @@ public class Logic {
         num1 = Double.valueOf(n1);
         num2 = Double.valueOf(n2);
         
+        //Comprobacion de diviciones por 0 y demas
+        if(op == '/' && (num1 == 0 || num2 == 0)){
+            return "Error: /0";
+        }
+        
         //Calculando segun el simbolo encontrado
         R = calcular(num1,num2,op);
         
+        //verificamos si se puede eliminar el punto flotante sin perder datos
+        int i = conversionSeguraEntero(Double.toString(R));
+        if(i != 0){
+            return Integer.toString(i);
+        }// caso contrario seguimos la ruta original
         
         return Double.toString(R);
     }
     
-    public double calcular(double x,double y,char op){
-        double R = 0;
+    public int conversionSeguraEntero(String numeroS){
+        System.out.println("Convirtiendo el String ["+numeroS+"] a int y double");
         
-        switch (op){
-            case '+' -> R = x+y;
-            case '-' -> R = x+y;
-            case '*' -> R = x+y;
-            case '/' -> R = x+y;
+        double d = Double.parseDouble(numeroS);
+        int i = (int)d;
+        
+        if(d == i){
+            return i;
         }
         
+        return 0;
+    }
+    
+    public double calcular(double x,double y,char op){
+        double R = 0;
+
+        switch (op){
+            case '+' -> R = x+y;
+            case '-' -> R = x-y;
+            case '*' -> R = x*y;
+            case '/' -> R = x/y;
+        }
+        
+        ultValor = Double.toString(R);
         return R;
     }
     
